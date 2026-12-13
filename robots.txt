@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmadzecky04-droid.github.io/Rv-apparel-solutions/sitemap.xml

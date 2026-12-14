@@ -123,6 +123,10 @@ function submitRfq(form) {
   let rfqId;
   let submittedAt;
   try {
+    // Re-check after acquiring the lock to prevent near-simultaneous duplicate submissions.
+    if (cache.get(contactKey)) {
+      throw new Error('Brief dari kontak ini baru saja diterima. Tunggu sebentar sebelum mengirim ulang.');
+    }
     const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
     const sheet = spreadsheet.getSheetByName(CONFIG.SHEET_NAME);
     if (!sheet) throw new Error('Sheet RFQ tidak ditemukan. Pemilik perlu menjalankan setup ulang.');

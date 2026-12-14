@@ -1,61 +1,59 @@
-# R&V DENIM CONNECT — Aktivasi RFQ (panduan paling sederhana)
+# R&V DENIM CONNECT — RFQ publik melalui Google Forms
 
-Backend ini gratis dan memakai Google Sheet privat serta Gmail milik akun Google Anda. **Source sudah disatukan: cukup salin satu file Code.gs.** Anda tidak perlu membuat file HTML atau mengedit manifest.
+## Mengapa jalur publik diganti?
+Google Apps Script sedang mengalami laporan gangguan akses pada Web App publik: sebagian pengunjung mendapat halaman Google Drive “Sorry, unable to open the file” sebelum fungsi aplikasi berjalan, meskipun deployment disetel Execute as owner dan Anyone. Laporan publik masih berstatus ditangani di Issue Tracker Google. Untuk menghindari ketergantungan pada halaman Web App tersebut, jalur buyer dipindahkan ke Google Forms.
 
-## Yang sudah saya siapkan
-- Form RFQ untuk nama/perusahaan, kontak, kota kirim, kategori produk, jumlah, target selesai, bahan, ukuran, dan detail proyek.
-- Penyimpanan ke Google Sheet privat milik akun Anda.
-- Email pemberitahuan RFQ baru ke akun pemilik.
-- Validasi isian, persetujuan penggunaan data, honeypot, pengunci duplikasi, dan jeda pengiriman berulang.
-- Halaman utama tetap memakai cara aman (salin brief ke Instagram) sampai tes RFQ publik benar-benar berhasil.
+Google Forms akan menerima brief, sedangkan Apps Script tetap bekerja di belakang layar untuk menambahkan baris ke tab privat **RFQ Inbox** dan mengirim notifikasi Gmail.
 
-## Bantuan Anda hanya satu kali: 4 langkah
+## Yang sudah ada dan jangan dihapus
+- Spreadsheet **R&V DENIM CONNECT — RFQ Register**
+- Tab **RFQ Inbox** dan seluruh baris RFQ lama
+- File utama **Code.gs** yang berisi `CONFIG`, `setupRfqSystem()`, `clean_()`, dan `safeCell_()`
+- Deployment Apps Script lama (boleh dibiarkan; jangan dihapus dulu)
 
-**1. Buka editor Google Apps Script**
+## Aktivasi Google Forms — cukup satu kali
 
-Gunakan Chrome di HP. Bila tampilan editor tidak benar, tekan menu Chrome ⋮ lalu aktifkan **Situs desktop**. Pastikan Anda login ke akun Google yang akan menerima notifikasi RFQ dan memiliki register.
+1. Buka project Apps Script lama yang sudah memiliki register RFQ. Jangan buat project baru.
+2. Pada panel **File**, tekan tanda **+**, pilih **Script**, lalu beri nama `RvfBuyerForm`.
+3. Di tab browser lain, buka source ini:
+   https://raw.githubusercontent.com/ahmadzecky04-droid/Rv-apparel-solutions/main/rfq-apps-script/RvfBuyerForm.gs
+4. Salin seluruh isi source tersebut. Kembali ke file `RvfBuyerForm.gs`, hapus contoh isi file, tempel source, lalu Simpan.
+5. Pada daftar fungsi di toolbar, pilih `createRvfBuyerForm`, lalu tekan **Jalankan**.
+6. Setujui otorisasi Google Forms, pembuatan trigger, akses spreadsheet, dan pengiriman Gmail dari akun pemilik.
+7. Setelah selesai, buka **Log eksekusi**. Salin baris **PUBLIC FORM URL** saja. Jangan salin atau membagikan **EDITOR URL**.
 
-Buka: https://script.new
+Fungsi ini dirancang idempotent: bila dijalankan ulang dalam project yang sama, fungsi menggunakan form yang tersimpan dan tidak membuat form baru. Trigger submit juga dibuat hanya jika belum ada.
 
-**2. Masukkan satu file**
+## Pengaturan akses responden
 
-Di tab lain, buka source lengkap ini:
+Buka URL publik yang tercetak di Log eksekusi. Pastikan form:
+- Dipublikasikan dan menerima respons.
+- Tidak mewajibkan login Google.
+- Tidak membatasi responden ke organisasi/domain tertentu.
+- Tidak mengumpulkan email Google secara otomatis.
+- Tidak membatasi satu respons per akun.
 
-https://raw.githubusercontent.com/ahmadzecky04-droid/Rv-apparel-solutions/main/rfq-apps-script/Code.gs
+Jika Google Forms menampilkan pengaturan akses responden, pilih akses siapa pun yang memiliki tautan. Jangan aktifkan file upload atau batas satu respons karena dapat memaksa responden login.
 
-Pilih dan salin seluruh isi halaman tersebut. Kembali ke Apps Script, buka file bawaan Code.gs, hapus contoh kode, tempel isi yang baru, lalu Simpan. Tidak perlu membuat file HTML tambahan.
+## Tes akhir
 
-**3. Buat register privat otomatis**
+1. Buka **PUBLIC FORM URL** di tab Samaran/Incognito.
+2. Isi satu percobaan dengan kontak milik sendiri.
+3. Kirim formulir.
+4. Pastikan muncul konfirmasi Google Forms.
+5. Buka spreadsheet internal dan pastikan satu baris baru muncul pada tab **RFQ Inbox** dengan sumber `Google Forms RFQ`.
+6. Pastikan notifikasi Gmail baru masuk ke akun pemilik.
 
-Pada daftar fungsi di bagian atas editor, pilih setupRfqSystem, lalu tekan **Run/Jalankan**. Setujui permintaan akses Google untuk membuat Google Sheet dan mengirim pemberitahuan Gmail. Google Sheet akan dibuat otomatis dan tetap privat.
+Setelah tes berhasil, kirim hanya **PUBLIC FORM URL** kepada asisten agar tombol website utama dapat diperbarui. Jangan mengirim Editor URL, tautan spreadsheet privat, password, kode verifikasi, atau token.
 
-Setelah selesai, tidak perlu mengirim URL Google Sheet kepada saya.
+## Pemrosesan data
 
-**4. Terbitkan form untuk buyer**
+Form meminta nama/perusahaan, email atau WhatsApp, kota tujuan, kategori produk, perkiraan jumlah, target selesai, preferensi bahan, size range, detail/referensi, dan persetujuan tindak lanjut. Respons akan diproses oleh Google Forms dan Apps Script, disimpan pada tab RFQ Inbox privat, dan pemberitahuan dikirim melalui Gmail.
 
-Tekan **Deploy → New deployment → Web app**, lalu pilih:
-- **Execute as:** Me (akun Anda).
-- **Who has access:** Anyone, termasuk pengunjung yang tidak login, bila pilihan itu tersedia.
+## Catatan keamanan dan operasional
 
-Tekan **Deploy** dan selesaikan konfirmasi Google. Salin URL produksi yang berakhir dengan /exec (bukan /dev).
-
-## Tes akhir yang saya perlukan
-
-Buka URL /exec di tab samaran/Incognito Chrome. Isi satu RFQ percobaan dengan kontak tes milik Anda sendiri. Pastikan halaman menampilkan kode RFQ, satu baris tes masuk ke Google Sheet privat, dan notifikasi masuk ke Gmail.
-
-**Kirim hanya URL produksi yang berakhir /exec kepada saya melalui percakapan ini.** Jangan kirim kata sandi, kode verifikasi, token, atau URL Google Sheet.
-
-Setelah menerima URL dan tes publik terkonfirmasi, saya yang akan menyambungkan website, memperbarui kebijakan privasi, menjalankan pemeriksaan ulang, dan memastikan alur buyer. Jangan aktifkan formulir publik dari website sebelum langkah itu selesai.
-
-## Bila opsi akses anonim tidak tersedia
-
-Berhenti di sana dan beri tahu saya. Jangan pilih "Anyone with Google account" sebagai pengganti, karena buyer umum harus bisa mengirim tanpa login Google. Website akan tetap memakai salin-brief ke Instagram sampai tersedia akses publik yang sesuai.
-
-## Batasan yang transparan
-
-Ini adalah pencatatan RFQ sederhana, bukan CRM penuh. Google Apps Script memiliki kuota dan kebijakan akun. Ada proteksi spam dasar, tetapi belum ada CAPTCHA atau pembatasan berbasis alamat IP. RFQ bukan penawaran harga, PO, kontrak, atau janji kapasitas dan tanggal produksi.
-
-## Source tambahan untuk pemeliharaan
-
-- Form HTML terpisah (tidak diperlukan untuk instalasi satu-file): https://github.com/ahmadzecky04-droid/Rv-apparel-solutions/blob/main/rfq-apps-script/Index.html
-- Manifest (opsional; deployment disetel langsung dari menu Deploy): https://github.com/ahmadzecky04-droid/Rv-apparel-solutions/blob/main/rfq-apps-script/appsscript.json
+- Jangan membagikan spreadsheet atau editor form kepada buyer.
+- Google Forms tetap dikelola melalui akun pemilik; responden hanya menerima tautan publik.
+- Ada validasi wajib dan persetujuan penggunaan informasi, tetapi belum ada CAPTCHA atau pembatasan alamat IP.
+- RFQ bukan quotation, PO, kontrak, janji harga, MOQ, kapasitas, atau tanggal produksi.
+- Pertahankan register RFQ dan file Code.gs. Jangan hapus deployment lama sampai form baru lulus uji publik dan website sudah diperbarui.

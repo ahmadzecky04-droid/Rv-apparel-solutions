@@ -117,6 +117,8 @@ def main():
     backend_checks = [
         ("backend captures delivery city", 'location: clean_(form.location, 120)' in backend_code and "safeCell_(payload.location)" in backend_code),
         ("backend has owner-only setup status", "function getRfqSystemStatus()" in backend_code),
+        ("RFQ backend is a single-file install", "const RFQ_HTML = String.raw`" in backend_code and "HtmlService.createHtmlOutput(RFQ_HTML)" in backend_code and 'name="location"' in backend_code),
+        ("RFQ setup guide explains one-file install", "cukup salin satu file Code.gs" in (ROOT / "rfq-apps-script" / "README.md").read_text(encoding="utf-8")),
         ("hosted RFQ form captures delivery city", 'name="location"' in backend_form),
         ("manifest executes as deployer", manifest.get("webapp", {}).get("executeAs") == "USER_DEPLOYING"),
         ("manifest allows anonymous public buyer access", manifest.get("webapp", {}).get("access") == "ANYONE_ANONYMOUS"),

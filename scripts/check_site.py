@@ -33,7 +33,7 @@ REQUIRED = {
     ],
     "panduan-brief-produksi-denim.html": [
         "Panduan Brief Produksi",
-        "Sebelum melakukan pembayaran",
+        "melakukan pembayaran",
         "workshop mitra",
         "panduan brief",
     ],

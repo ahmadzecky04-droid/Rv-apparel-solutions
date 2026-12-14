@@ -13,7 +13,8 @@ Static B2B website for apparel sourcing and production coordination through part
 - MOQ, pricing, capacity, sample availability, QC scope and lead times are evaluated and confirmed per project.
 - Stock imagery is explicitly identified as illustrative, not proof of R&V's facilities, customers, products or completed work.
 - The buyer-facing trust section explains written quotations, sample approval, payment verification, QC and responsibilities.
-- The homepage RFQ form currently collects product, quantity, fabric, size range, target date, delivery destination and details to prepare a buyer-approved message in the visitor's browser. It does **not** submit to or store data on an R&V server.
+- The homepage RFQ form currently collects product, quantity, fabric, size range, target date, delivery destination and details to prepare a buyer-approved Instagram message in the visitor's browser. It does **not** submit to or store data on an R&V server.
+- The operational contact identity shown publicly is R&V Apparel Solutions / DENIM CONNECT, operational PIC Ahmad Zecky, service area Bandung Raya. The contracting legal entity and payment beneficiary must be verified and named in the commercial documents before a buyer commits.
 - The form requires explicit consent before opening the Instagram message flow.
 - A standalone privacy notice and an educational buyer guide are published and included in the sitemap.
 

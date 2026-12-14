@@ -26,6 +26,7 @@ REQUIRED = {
         "Data tidak dikirim atau disimpan oleh server website",
         "panduan-brief-produksi-denim.html",
         "privacy.html",
+        "PIC operasional: Ahmad Zecky",
     ],
     "privacy.html": [
         "Kebijakan Privasi",

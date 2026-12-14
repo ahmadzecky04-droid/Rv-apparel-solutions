@@ -28,14 +28,14 @@ REQUIRED = {
     ],
     "privacy.html": [
         "Kebijakan Privasi",
-        "tidak mengirim isi formulir ke server R&V",
+        "tidak mengirim isi formulir ke server R&amp;V",
         "@rvapparelsolutions",
     ],
     "panduan-brief-produksi-denim.html": [
         "Panduan Brief Produksi",
         "melakukan pembayaran",
         "workshop mitra",
-        "panduan brief",
+        "Siapkan brief produksi Anda",
     ],
 }
 

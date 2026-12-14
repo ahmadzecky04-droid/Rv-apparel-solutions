@@ -13,25 +13,34 @@ Static B2B website for apparel sourcing and production coordination through part
 - MOQ, pricing, capacity, sample availability, QC scope and lead times are evaluated and confirmed per project.
 - Stock imagery is explicitly identified as illustrative, not proof of R&V's facilities, customers, products or completed work.
 - The buyer-facing trust section explains written quotations, sample approval, payment verification, QC and responsibilities.
-- The homepage RFQ form currently collects product, quantity, fabric, size range, target date, delivery destination and details to prepare a buyer-approved Instagram message in the visitor's browser. It does **not** submit to or store data on an R&V server.
+- The homepage directs buyers to the published Google Forms RFQ. The form is connected through Google Apps Script to the private Google Sheets register (tab: `RFQ Inbox`) and sends a Gmail notification to the owner account. A real test submission was confirmed in the register and owner inbox on 14 December 2026. The website itself does not store RFQ responses.
 - The operational contact identity shown publicly is R&V Apparel Solutions / DENIM CONNECT, operational PIC Ahmad Zecky, service area Bandung Raya. The contracting legal entity and payment beneficiary must be verified and named in the commercial documents before a buyer commits.
 - The form requires explicit consent before opening the Instagram message flow.
 - A standalone privacy notice and an educational buyer guide are published and included in the sitemap.
 
-## RFQ intake backend (not yet live)
-The optional Google Apps Script implementation is in `rfq-apps-script/`.
-It can create a private Google Sheet RFQ register, validate buyer input, record consent, reduce repeated submissions and notify the owner by email.
+## RFQ intake backend (Google Forms → Sheets → Gmail)
 
-The installation is now packaged as a **single Code.gs file**; no separate HTML file or manifest editing is required. The owner only needs to:
-1. Open https://script.new while signed in to the Google account that should own the RFQ register.
-2. Replace the default Code.gs with the complete source at https://raw.githubusercontent.com/ahmadzecky04-droid/Rv-apparel-solutions/main/rfq-apps-script/Code.gs.
-3. Run setupRfqSystem() once and approve Google's Sheets/Gmail permissions.
-4. Deploy as a Web app, execute as the owner, and allow anonymous public access if Google offers that option.
-5. Test the /exec URL in an Incognito browser and confirm one private Sheet row plus the owner Gmail notification.
+**Current intake link:** https://docs.google.com/forms/d/e/1FAIpQLSdsyHodgWAiEUAOvjLkg7LbJ9suEEnVo3Vw2l2MuENN2wisWA/viewform
 
-The homepage is not connected until the owner privately provides the production /exec URL and the test succeeds. The privacy notice and public RFQ flow will only be switched after that verification.
+The public buyer form is Google Forms. A Google Apps Script installable form-submit trigger processes each response, appends it to the private spreadsheet **R&V DENIM CONNECT — RFQ Register** (tab **RFQ Inbox**), and sends a notification to the owner Gmail account. The owner account is configured as `raghibelhaudhi@gmail.com`; it is not advertised as a public buyer contact.
 
-See [RFQ deployment instructions](rfq-apps-script/README.md). Never expose a private Sheet ID, token, password or deployment secret in the public repository.
+A live test was completed by the owner on 14 December 2026:
+- A test RFQ appeared in the private `RFQ Inbox` tab.
+- The owner received the corresponding Gmail notification with an RFQ ID.
+- The buyer-facing form opened and displayed the R&V DENIM CONNECT RFQ fields.
+
+The earlier standalone Apps Script Web App route is not used for buyers because it displayed a Google Drive “file unavailable” message on some devices. Do not link that old `/exec` route from the website. The active public intake is Google Forms.
+
+### Final public-access check
+Before promoting the form widely, open the public form link in a signed-out Incognito/Private tab and confirm that a buyer can view and submit without being forced to sign in. Do not submit another test unless you are comfortable creating a clearly marked test row in the live RFQ register. If Google requires sign-in, review the Google Forms responder settings and disable any sign-in/organization restriction that is not needed.
+
+### Data handling
+- Responses are stored in the private owner-controlled Google Sheet; do not publish its URL or ID.
+- Notifications are sent to the owner Gmail configured in Apps Script.
+- The privacy notice describes Google Forms, Apps Script, Sheets and Gmail processing.
+- Never publish OAuth credentials, script deployment IDs, private Sheet IDs, or passwords.
+- The old `rfq-apps-script/` standalone Web App source is retained as an unused fallback/reference; it is not the current buyer intake path.
+
 
 ## Trust and accuracy rules
 - Do not invent company registration, legal entity name, office address, telephone, certifications, factory ownership, production capacity, customer logos, testimonials, prices, MOQ or delivery promises.

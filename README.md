@@ -22,12 +22,14 @@ Static B2B website for apparel sourcing and production coordination through part
 The optional Google Apps Script implementation is in `rfq-apps-script/`.
 It can create a private Google Sheet RFQ register, validate buyer input, record consent, reduce repeated submissions and notify the owner by email.
 
-Before it is described as live or connected to the homepage, the owner must:
-1. Deploy the Apps Script as a Web App using the owner's Google account.
-2. Set execution to the owner and access to the level required for public buyer submissions.
-3. Run the setup function and retain the private register URL securely.
-4. Test an actual inquiry end-to-end: browser success, one private Sheet row, owner email alert.
-5. Update the homepage only after the deployed endpoint and privacy notice have been reviewed.
+The installation is now packaged as a **single Code.gs file**; no separate HTML file or manifest editing is required. The owner only needs to:
+1. Open https://script.new while signed in to the Google account that should own the RFQ register.
+2. Replace the default Code.gs with the complete source at https://raw.githubusercontent.com/ahmadzecky04-droid/Rv-apparel-solutions/main/rfq-apps-script/Code.gs.
+3. Run setupRfqSystem() once and approve Google's Sheets/Gmail permissions.
+4. Deploy as a Web app, execute as the owner, and allow anonymous public access if Google offers that option.
+5. Test the /exec URL in an Incognito browser and confirm one private Sheet row plus the owner Gmail notification.
+
+The homepage is not connected until the owner privately provides the production /exec URL and the test succeeds. The privacy notice and public RFQ flow will only be switched after that verification.
 
 See [RFQ deployment instructions](rfq-apps-script/README.md). Never expose a private Sheet ID, token, password or deployment secret in the public repository.
 

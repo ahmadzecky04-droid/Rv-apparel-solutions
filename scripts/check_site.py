@@ -27,6 +27,9 @@ REQUIRED = {
         "panduan-brief-produksi-denim.html",
         "privacy.html",
         "PIC operasional: Ahmad Zecky",
+        "raghibelhaudhi@gmail.com",
+        "mailto:raghibelhaudhi@gmail.com",
+        "Email R&amp;V ↗",
     ],
     "privacy.html": [
         "Kebijakan Privasi",
@@ -34,6 +37,7 @@ REQUIRED = {
         "Google Sheets internal R&amp;V",
         "notifikasi permintaan baru melalui Gmail",
         "@rvapparelsolutions",
+        "raghibelhaudhi@gmail.com",
     ],
     "panduan-brief-produksi-denim.html": [
         "Panduan Brief Produksi",

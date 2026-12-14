@@ -118,11 +118,15 @@ def main():
         ("backend captures delivery city", 'location: clean_(form.location, 120)' in backend_code and "safeCell_(payload.location)" in backend_code),
         ("backend has owner-only setup status", "function getRfqSystemStatus()" in backend_code),
         ("RFQ backend is a single-file install", "const RFQ_HTML = String.raw`" in backend_code and "HtmlService.createHtmlOutput(RFQ_HTML)" in backend_code and 'name="location"' in backend_code),
-        ("RFQ setup guide explains one-file install", "cukup salin satu file Code.gs" in (ROOT / "rfq-apps-script" / "README.md").read_text(encoding="utf-8")),
+        ("RFQ setup guide explains Google Forms migration", "PUBLIC FORM URL" in (ROOT / "rfq-apps-script" / "README.md").read_text(encoding="utf-8")),
+        ("Google Forms RFQ builder exists", "function createRvfBuyerForm()" in (ROOT / "rfq-apps-script" / "RvfBuyerForm.gs").read_text(encoding="utf-8")),
+        ("Google Forms submit trigger writes to RFQ inbox", "function handleRvfBuyerFormSubmit(event)" in (ROOT / "rfq-apps-script" / "RvfBuyerForm.gs").read_text(encoding="utf-8") and "'Google Forms RFQ'" in (ROOT / "rfq-apps-script" / "RvfBuyerForm.gs").read_text(encoding="utf-8")),
+        ("Google Forms trigger scope is present", "https://www.googleapis.com/auth/script.scriptapp" in manifest.get("oauthScopes", [])),
+        ("Google Forms scope is present", "https://www.googleapis.com/auth/forms" in manifest.get("oauthScopes", [])),
         ("hosted RFQ form captures delivery city", 'name="location"' in backend_form),
         ("manifest executes as deployer", manifest.get("webapp", {}).get("executeAs") == "USER_DEPLOYING"),
         ("manifest allows anonymous public buyer access", manifest.get("webapp", {}).get("access") == "ANYONE_ANONYMOUS"),
-        ("deployment guide requires anonymous end-to-end test", "Incognito" in (ROOT / "rfq-apps-script" / "README.md").read_text(encoding="utf-8") and "Anyone" in (ROOT / "rfq-apps-script" / "README.md").read_text(encoding="utf-8")),
+        ("Google Forms guide requires public no-login test", "Incognito" in (ROOT / "rfq-apps-script" / "README.md").read_text(encoding="utf-8") and "login Google" in (ROOT / "rfq-apps-script" / "README.md").read_text(encoding="utf-8")),
     ]
     for label, passed in backend_checks:
         if not passed:

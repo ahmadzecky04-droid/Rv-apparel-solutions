@@ -37,8 +37,8 @@ footer{background:#091522;color:#dce6ec;padding:24px 0;font-size:12px}footer p{c
 </section>
 <section>
 <h2>2. Informasi yang diproses oleh website saat ini</h2>
-<p>Formulir RFQ di halaman utama saat ini bekerja di perangkat pengunjung: formulir menyusun ringkasan brief, mencoba menyalinnya ke clipboard, lalu membuka Instagram. Website statis ini tidak mengirim isi formulir ke server R&amp;V dan tidak menyimpan isian formulir ke database.</p>
-<p>Pengunjung tetap dapat memilih untuk menempelkan dan mengirim informasi sendiri melalui Instagram. Informasi yang dikirim ke Instagram akan diproses sesuai kebijakan dan pengaturan layanan Instagram/Meta.</p>
+<p>Formulir RFQ pada halaman utama membuka layanan Google Apps Script milik pengelola. Ketika Anda mengirim formulir dan memberikan persetujuan, data yang diminta—nama/perusahaan, email atau nomor WhatsApp, kategori produk, perkiraan jumlah, target selesai, preferensi bahan, size range, detail proyek, dan kota tujuan pengiriman—diteruskan ke Google Apps Script untuk disimpan pada Google Sheets internal R&amp;V. Pengelola juga menerima notifikasi permintaan baru melalui Gmail.</p>
+<p>Website GitHub Pages tidak menyimpan sendiri isian formulir. Data yang dikirim melalui formulir diproses oleh layanan Google sesuai ketentuan dan kebijakan privasi Google. Anda dapat memilih tidak mengirim formulir; dalam hal itu, jangan masukkan data apa pun. Untuk menghubungi R&amp;V melalui Instagram, Anda dapat menggunakan kanal tersebut secara terpisah.</p>
 </section>
 <section>
 <h2>3. Informasi teknis dan layanan pihak ketiga</h2>
@@ -55,11 +55,11 @@ footer{background:#091522;color:#dce6ec;padding:24px 0;font-size:12px}footer p{c
 </section>
 <section>
 <h2>5. Penyimpanan, akses, dan penghapusan</h2>
-<p>Karena formulir website saat ini tidak mengirimkan data ke server, R&amp;V tidak mempunyai salinan isian yang belum dikirim oleh pengunjung. Setelah pengunjung mengirim pesan melalui Instagram atau kanal lain, informasi akan berada pada layanan/kanal tersebut dan dapat disalin ke catatan kerja hanya jika diperlukan untuk menindaklanjuti permintaan. Permintaan koreksi, penghentian tindak lanjut, atau penghapusan catatan yang dikelola R&amp;V dapat disampaikan melalui <a href="https://www.instagram.com/rvapparelsolutions/" target="_blank" rel="noopener">@rvapparelsolutions</a>.</p>
+<p>Data RFQ yang berhasil dikirim disimpan pada Google Sheets internal yang aksesnya dibatasi kepada pengelola R&amp;V yang berwenang. Data digunakan untuk meninjau dan menindaklanjuti permintaan produksi, termasuk komunikasi dan penyusunan penawaran. Data disimpan selama diperlukan untuk tujuan tersebut dan untuk pencatatan tindak lanjut yang wajar, kemudian dapat dihapus ketika tidak lagi diperlukan atau setelah permintaan penghapusan dinilai dan diproses. Pengunjung dapat meminta koreksi, penghentian tindak lanjut, atau penghapusan catatan yang dikelola R&amp;V melalui <a href="https://www.instagram.com/rvapparelsolutions/" target="_blank" rel="noopener">@rvapparelsolutions</a>.</p>
 </section>
 <section>
 <h2>6. Perubahan sistem RFQ</h2>
-<p>Di repository tersedia source backend Google Apps Script yang dirancang untuk menyimpan RFQ ke Google Sheets privat dan mengirim pemberitahuan kepada pengelola. Backend tersebut belum boleh dianggap aktif untuk publik sampai pemilik akun menyelesaikan deployment, menguji penerimaan data, dan mengonfirmasi notifikasi. Jika sistem tersebut diaktifkan, kebijakan ini harus diperbarui untuk menyebutkan data yang dikumpulkan, tujuan, akses, masa penyimpanan, dan kanal permintaan hak pemilik data secara lebih rinci.</p>
+<p>Formulir RFQ saat ini menggunakan Google Apps Script sebagai penghubung, Google Sheets sebagai register internal, dan Gmail untuk notifikasi kepada pengelola. Layanan Google dapat memproses data sesuai kebijakan privasi dan ketentuan layanannya. Register RFQ tidak dipublikasikan; tautan spreadsheet internal tidak dicantumkan pada website. Sistem dan kebijakan ini akan ditinjau kembali apabila alur pengumpulan data atau penyedia layanan berubah.</p>
 </section>
 <section>
 <h2>7. Kehati-hatian transaksi</h2>

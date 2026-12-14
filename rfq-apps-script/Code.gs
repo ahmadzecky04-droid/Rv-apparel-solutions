@@ -38,7 +38,7 @@ function setupRfqSystem() {
     'Submitted At', 'RFQ ID', 'Name / Company', 'Email / WhatsApp',
     'Product Category', 'Estimated Quantity', 'Target Completion',
     'Material Preference', 'Size Range / Size Chart', 'Project Details',
-    'Consent', 'Source', 'Status'
+    'Consent', 'Source', 'Status', 'Delivery Location'
   ];
 
   if (sheet.getLastRow() === 0) {
@@ -48,9 +48,17 @@ function setupRfqSystem() {
     sheet.setFrozenRows(1);
     sheet.autoResizeColumns(1, headers.length);
   } else {
-    const existing = sheet.getRange(1, 1, 1, headers.length).getValues()[0];
-    if (existing.join('|') !== headers.join('|')) {
-      throw new Error('Header RFQ Sheet tidak sesuai. Jangan mengubah register yang sudah berisi data.');
+    const lastColumn = sheet.getLastColumn();
+    const existing = sheet.getRange(1, 1, 1, lastColumn).getValues()[0];
+    const legacyHeaders = headers.slice(0, -1);
+    if (lastColumn === legacyHeaders.length && existing.join('|') === legacyHeaders.join('|')) {
+      // Safe additive migration: preserve all existing RFQ rows and add one new column.
+      sheet.getRange(1, headers.length).setValue(headers[headers.length - 1]);
+      sheet.getRange(1, headers.length)
+        .setFontWeight('bold').setBackground('#101c2b').setFontColor('#ffffff');
+      sheet.autoResizeColumn(headers.length);
+    } else if (lastColumn !== headers.length || existing.join('|') !== headers.join('|')) {
+      throw new Error('Header RFQ Sheet tidak sesuai. Register tidak diubah; periksa struktur sheet sebelum setup ulang.');
     }
   }
 
@@ -78,6 +86,7 @@ function submitRfq(form) {
     material: clean_(form.material, 160),
     sizeRange: clean_(form.sizeRange, 160),
     details: clean_(form.details, 1500),
+    location: clean_(form.location, 120),
     consent: form.consent === true || String(form.consent) === 'true'
   };
 
@@ -125,7 +134,7 @@ function submitRfq(form) {
       submittedAt, rfqId, safeCell_(payload.name), safeCell_(payload.contact),
       safeCell_(payload.product), safeCell_(payload.quantity), safeCell_(payload.deadline),
       safeCell_(payload.material), safeCell_(payload.sizeRange), safeCell_(payload.details),
-      'Yes', 'Website RFQ', 'NEW'
+      'Yes', 'Website RFQ', 'NEW', safeCell_(payload.location)
     ]);
     SpreadsheetApp.flush();
     cache.put(contactKey, '1', CONFIG.RATE_LIMIT_SECONDS);
@@ -144,6 +153,7 @@ function submitRfq(form) {
     'Target selesai: ' + (payload.deadline || 'Belum disebutkan'),
     'Preferensi bahan: ' + (payload.material || 'Belum disebutkan'),
     'Size range/chart: ' + (payload.sizeRange || 'Belum disebutkan'),
+    'Kota pengiriman: ' + (payload.location || 'Belum disebutkan'),
     'Detail proyek: ' + (payload.details || 'Belum disebutkan'), '',
     'Status awal: NEW — belum ada harga, kapasitas, MOQ atau jadwal yang dijanjikan.',
     'Buka register internal: https://docs.google.com/spreadsheets/d/' + spreadsheetId + '/edit'
@@ -172,4 +182,30 @@ function clean_(value, maxLength) {
 function safeCell_(value) {
   const text = String(value || '');
   return /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
+}
+
+/**
+ * Run manually in the Apps Script editor after setupRfqSystem().
+ * Returns a configuration summary for the owner; it is not exposed by doGet().
+ */
+function getRfqSystemStatus() {
+  const props = PropertiesService.getScriptProperties();
+  const spreadsheetId = props.getProperty(CONFIG.SPREADSHEET_ID_PROPERTY);
+  const ownerEmail = props.getProperty(CONFIG.OWNER_EMAIL_PROPERTY);
+  if (!spreadsheetId || !ownerEmail) {
+    return { configured: false, message: 'Setup belum lengkap. Jalankan setupRfqSystem() dari akun pemilik.' };
+  }
+  const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
+  const sheet = spreadsheet.getSheetByName(CONFIG.SHEET_NAME);
+  if (!sheet) {
+    return { configured: false, message: 'Register RFQ tidak ditemukan. Periksa spreadsheet milik akun pemilik.' };
+  }
+  return {
+    configured: true,
+    ownerEmail: ownerEmail,
+    spreadsheetUrl: spreadsheet.getUrl(),
+    sheetName: CONFIG.SHEET_NAME,
+    savedRfqCount: Math.max(0, sheet.getLastRow() - 1),
+    message: 'Konfigurasi dasar tersedia. Deployment web app dan pengujian RFQ publik masih harus diperiksa terpisah.'
+  };
 }

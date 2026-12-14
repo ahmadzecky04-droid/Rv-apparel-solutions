@@ -41,5 +41,10 @@ The site stays lightweight and static on GitHub Pages; no build chain or paid fr
 Umami is a credible MIT-licensed open-source analytics option, but its self-hosted deployment needs a server and PostgreSQL. Do not add it until hosting exists and a privacy review is completed. See https://github.com/umami-software/umami.
 Astro is an option if the site later grows into a larger multi-page content platform, but migrating the current static site is not needed for the present scope.
 
+## Automated quality checks
+GitHub Actions runs `scripts/check_site.py` on pushes and pull requests. The check validates required buyer-facing disclosures, RFQ fields and consent, in-page anchors, local page links, privacy page presence, and sitemap references. It uses Python's standard library and requires no paid service or repository secret.
+
+Workflow: [Website quality checks](.github/workflows/site-check.yml).
+
 ## Maintenance
 Update `index.html`, `privacy.html`, `sitemap.xml` and this README together when public service, data handling, or contact arrangements change.

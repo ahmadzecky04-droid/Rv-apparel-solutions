@@ -3,6 +3,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import json
 import sys
 import xml.etree.ElementTree as ET
 
@@ -107,6 +108,22 @@ def main():
         for local_page in inspector.local_pages:
             if not (ROOT / local_page).is_file():
                 ok = fail(f"{name} links to missing local page: {local_page}") and ok
+
+    backend_code = (ROOT / "rfq-apps-script" / "Code.gs").read_text(encoding="utf-8")
+    backend_form = (ROOT / "rfq-apps-script" / "Index.html").read_text(encoding="utf-8")
+    manifest_path = ROOT / "rfq-apps-script" / "appsscript.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    backend_checks = [
+        ("backend captures delivery city", 'location: clean_(form.location, 120)' in backend_code and "safeCell_(payload.location)" in backend_code),
+        ("backend has owner-only setup status", "function getRfqSystemStatus()" in backend_code),
+        ("hosted RFQ form captures delivery city", 'name="location"' in backend_form),
+        ("manifest executes as deployer", manifest.get("webapp", {}).get("executeAs") == "USER_DEPLOYING"),
+        ("manifest allows anonymous public buyer access", manifest.get("webapp", {}).get("access") == "ANYONE_ANONYMOUS"),
+        ("deployment guide requires anonymous end-to-end test", "private/incognito" in (ROOT / "rfq-apps-script" / "README.md").read_text(encoding="utf-8")),
+    ]
+    for label, passed in backend_checks:
+        if not passed:
+            ok = fail(label) and ok
 
     sitemap_path = ROOT / "sitemap.xml"
     try:

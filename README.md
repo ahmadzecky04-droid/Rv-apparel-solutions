@@ -6,6 +6,7 @@ Static B2B website for apparel sourcing and production coordination through part
 - Main site: https://ahmadzecky04-droid.github.io/Rv-apparel-solutions/
 - Privacy notice: https://ahmadzecky04-droid.github.io/Rv-apparel-solutions/privacy.html
 - Buyer guide: https://ahmadzecky04-droid.github.io/Rv-apparel-solutions/panduan-brief-produksi-denim.html
+- Public business email: raghibelhaudhi@gmail.com
 - Instagram: https://www.instagram.com/rvapparelsolutions/
 
 ## What the site currently communicates
@@ -14,7 +15,7 @@ Static B2B website for apparel sourcing and production coordination through part
 - Stock imagery is explicitly identified as illustrative, not proof of R&V's facilities, customers, products or completed work.
 - The buyer-facing trust section explains written quotations, sample approval, payment verification, QC and responsibilities.
 - The homepage directs buyers to the published Google Forms RFQ. The form is connected through Google Apps Script to the private Google Sheets register (tab: `RFQ Inbox`) and sends a Gmail notification to the owner account. A real test submission was confirmed in the register and owner inbox on 14 December 2026. The website itself does not store RFQ responses.
-- The operational contact identity shown publicly is R&V Apparel Solutions / DENIM CONNECT, operational PIC Ahmad Zecky, service area Bandung Raya. The contracting legal entity and payment beneficiary must be verified and named in the commercial documents before a buyer commits.
+- The operational contact identity shown publicly is R&V Apparel Solutions / DENIM CONNECT, operational PIC Ahmad Zecky, public contact email `raghibelhaudhi@gmail.com`, Instagram `@rvapparelsolutions`, service area Bandung Raya. The GitHub Pages URL remains unchanged to avoid disrupting the live website; it is a hosting URL, not a customer email address. The contracting legal entity and payment beneficiary must be verified and named in the commercial documents before a buyer commits.
 - The form requires explicit consent before opening the Instagram message flow.
 - A standalone privacy notice and an educational buyer guide are published and included in the sitemap.
 

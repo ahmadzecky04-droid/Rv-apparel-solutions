@@ -22,5 +22,7 @@ jobs:
           python-version: "3.12"
       - name: Check Apps Script JavaScript syntax
         run: node --check < rfq-apps-script/Code.gs
-      - name: Check Google Forms RFQ builder syntax\n        run: node --check < rfq-apps-script/RvfBuyerForm.gs\n      - name: Validate pages and links
+      - name: Check Google Forms RFQ builder syntax
+        run: node --check < rfq-apps-script/RvfBuyerForm.gs
+      - name: Validate pages and links
         run: python scripts/check_site.py

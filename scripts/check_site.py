@@ -122,7 +122,7 @@ def main():
         ("hosted RFQ form captures delivery city", 'name="location"' in backend_form),
         ("manifest executes as deployer", manifest.get("webapp", {}).get("executeAs") == "USER_DEPLOYING"),
         ("manifest allows anonymous public buyer access", manifest.get("webapp", {}).get("access") == "ANYONE_ANONYMOUS"),
-        ("deployment guide requires anonymous end-to-end test", "private/incognito" in (ROOT / "rfq-apps-script" / "README.md").read_text(encoding="utf-8")),
+        ("deployment guide requires anonymous end-to-end test", "Incognito" in (ROOT / "rfq-apps-script" / "README.md").read_text(encoding="utf-8") and "Anyone" in (ROOT / "rfq-apps-script" / "README.md").read_text(encoding="utf-8")),
     ]
     for label, passed in backend_checks:
         if not passed:

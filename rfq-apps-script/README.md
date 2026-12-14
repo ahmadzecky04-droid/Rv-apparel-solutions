@@ -11,7 +11,7 @@ Google Forms akan menerima brief, sedangkan Apps Script tetap bekerja di belakan
 - File utama **Code.gs** yang berisi `CONFIG`, `setupRfqSystem()`, `clean_()`, dan `safeCell_()`
 - Deployment Apps Script lama (boleh dibiarkan; jangan dihapus dulu)
 
-## Aktivasi Google Forms — cukup satu kali
+## Aktivasi Google Forms — sudah dijalankan oleh pemilik akun\n\nPUBLIC FORM URL yang diterbitkan dan dikirim pemilik:\n\nhttps://docs.google.com/forms/d/e/1FAIpQLSdsyHodgWAiEUAOvjLkg7LbJ9suEEnVo3Vw2l2MuENN2wisWA/viewform\n\nStatus kode: builder dan trigger sudah dibuat. Uji publik tanpa login dan uji satu respons baru ke RFQ Inbox masih harus dipastikan sebelum mengumumkan formulir kepada buyer.\n\n## Aktivasi Google Forms — cukup satu kali
 
 1. Buka project Apps Script lama yang sudah memiliki register RFQ. Jangan buat project baru.
 2. Pada panel **File**, tekan tanda **+**, pilih **Script**, lalu beri nama `RvfBuyerForm`.

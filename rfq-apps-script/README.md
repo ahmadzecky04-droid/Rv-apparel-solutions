@@ -21,9 +21,9 @@ Google Apps Script quotas and Google account/service policies apply. This is not
 7. Confirm the execution result returns the intended owner email and a private RFQ spreadsheet URL. Keep the Sheet private; do not share it with buyers.
 8. Choose Deploy → New deployment → Web app.
 9. Configure Execute as: Me and Who has access: Anyone, so buyers do not need to sign in. Deploy and complete the Google authorization steps.
-10. Copy the deployment URL ending in /exec. Keep it private until tested.
+10. In the access setting, choose public access that allows buyers who are not signed in to Google, if your Google account offers it. Do not choose a domain-only option. Google distinguishes access for logged-in users from anonymous public access; Workspace administrators may restrict anonymous deployment. Copy the deployment URL ending in /exec. Keep it private until tested.
 11. Test the /exec URL in a private/incognito browser window using a clearly marked test inquiry. Confirm: (a) the browser reports success, (b) one row appears in the RFQ Sheet, and (c) the owner receives the email notification. Remove the test row/email afterward if desired.
-12. Send the /exec URL to the R&V website maintainer. The GitHub Pages form should only be switched to the live intake after the deployed URL has been tested end-to-end.
+12. Send the /exec URL to the R&V website maintainer. The homepage should only be switched to the live intake after the deployed URL has been tested end-to-end and the privacy notice has been updated to reflect the live data flow.
 
 ## Important safety and privacy notes
 - Do not paste passwords, OAuth tokens, deployment secrets or private spreadsheet IDs into GitHub.

@@ -46,5 +46,14 @@ GitHub Actions runs `scripts/check_site.py` on pushes and pull requests. The che
 
 Workflow: [Website quality checks](.github/workflows/site-check.yml).
 
+## Open-source tools evaluated for future expansion
+- **Umami (MIT):** selected as the preferred future privacy-first analytics candidate for campaign and conversion measurement. It is not embedded yet because self-hosting requires a server, Node.js 20.19+ and PostgreSQL 12.14+; GitHub Pages alone cannot run that backend.
+- **Astro:** considered for a future multi-page rebuild. The current site is small, static HTML, so introducing a build tool now would add maintenance without solving the immediate buyer-trust or RFQ blockers.
+- **Dify:** not copied into the public site. Its platform can power RAG and AI workflows, but its published minimum deployment is 2 CPU cores and 4 GiB RAM with Docker, and its license is the Dify Open Source License based on Apache 2.0 with additional conditions. Review the license and host/model requirements before adoption.
+- **Chatwoot (MIT Community Edition):** suitable for a future shared inbox/live-chat operation, but its official self-host requirements include at least 8 GB RAM, PostgreSQL and Redis. It is not a no-infrastructure widget.
+- **WebLLM (Apache-2.0):** can run models in supported browsers with WebGPU and no application server. It is not installed as a buyer chatbot because first-load model downloads and browser/hardware variability can harm conversion, and an unconstrained model could invent MOQ, price or capacity. A buyer-facing assistant must only answer from verified company facts and clearly hand uncertain questions to a person.
+
+The implementation principle is to adapt legitimate open-source ideas within their licenses, not copy proprietary products, trademarks, closed models or paid features. No third-party AI model/API, paid service, server or advertising account has been activated.
+
 ## Maintenance
 Update `index.html`, `privacy.html`, `sitemap.xml` and this README together when public service, data handling, or contact arrangements change.

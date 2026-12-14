@@ -5,6 +5,7 @@ Static B2B website for apparel sourcing and production coordination through part
 ## Website
 - Main site: https://ahmadzecky04-droid.github.io/Rv-apparel-solutions/
 - Privacy notice: https://ahmadzecky04-droid.github.io/Rv-apparel-solutions/privacy.html
+- Buyer guide: https://ahmadzecky04-droid.github.io/Rv-apparel-solutions/panduan-brief-produksi-denim.html
 - Instagram: https://www.instagram.com/rvapparelsolutions/
 
 ## What the site currently communicates
@@ -12,7 +13,9 @@ Static B2B website for apparel sourcing and production coordination through part
 - MOQ, pricing, capacity, sample availability, QC scope and lead times are evaluated and confirmed per project.
 - Stock imagery is explicitly identified as illustrative, not proof of R&V's facilities, customers, products or completed work.
 - The buyer-facing trust section explains written quotations, sample approval, payment verification, QC and responsibilities.
-- The homepage RFQ form currently prepares a brief in the visitor's browser and opens Instagram DM. It does **not** submit to or store data on an R&V server.
+- The homepage RFQ form currently collects product, quantity, fabric, size range, target date, delivery destination and details to prepare a buyer-approved message in the visitor's browser. It does **not** submit to or store data on an R&V server.
+- The form requires explicit consent before opening the Instagram message flow.
+- A standalone privacy notice and an educational buyer guide are published and included in the sitemap.
 
 ## RFQ intake backend (not yet live)
 The optional Google Apps Script implementation is in `rfq-apps-script/`.

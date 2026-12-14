@@ -216,11 +216,6 @@ function handleRvfBuyerFormSubmit(event) {
     lock.releaseLock();
   }
 
-  const registerSpreadsheet = SpreadsheetApp.openById(spreadsheetId);
-  const registerSheet = registerSpreadsheet.getSheetByName(CONFIG.SHEET_NAME);
-  if (!registerSheet) throw new Error('Tab RFQ Inbox tidak ditemukan saat membuat tautan notifikasi.');
-  const registerUrl = registerSpreadsheet.getUrl() + '#gid=' + registerSheet.getSheetId();
-
   const subject = '[' + rfqId + '] RFQ baru — ' + payload.name + ' | R&V DENIM CONNECT';
   const body = [
     'Permintaan quotation baru masuk melalui Google Forms R&V.', '',
@@ -235,7 +230,7 @@ function handleRvfBuyerFormSubmit(event) {
     'Kota pengiriman: ' + (payload.location || 'Belum disebutkan'),
     'Detail proyek: ' + (payload.details || 'Belum disebutkan'), '',
     'Status awal: NEW — belum ada harga, kapasitas, MOQ atau jadwal yang dijanjikan.',
-    'Buka Google Sheets RFQ Inbox (khusus pengelola): ' + registerUrl
+    'Buka tab RFQ Inbox (khusus pengelola): ' + SpreadsheetApp.openById(spreadsheetId).getUrl() + '#gid=' + SpreadsheetApp.openById(spreadsheetId).getSheetByName(CONFIG.SHEET_NAME).getSheetId()
   ].join('\n');
 
   try {
